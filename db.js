@@ -1,20 +1,19 @@
 const mysql = require('mysql2');
 
-// Configuración de la conexión a MySQL
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root', // Cambia si tienes otro usuario
-  password: '123456789', // Cambia si tienes contraseña
-  database: 'inventario_electronico'
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'inventario_electronico',
+  port: Number(process.env.DB_PORT || 3306)
 });
 
-
-// Conectar a la base de datos
 db.connect((err) => {
   if (err) {
-    console.error('Error conectando a la base de datos:', err);
+    console.error('Error conectando a la base de datos:', err.message);
     return;
   }
+
   console.log('Conectado a la base de datos MySQL');
 });
 
