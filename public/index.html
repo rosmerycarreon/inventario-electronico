@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Inventario Electrónico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Sistema de Inventario Electrónico</h1>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Buscar productos...">
+    </div>
+
+    <form id="productForm">
+      <h2 id="formTitle">Agregar Nuevo Producto</h2>
+      <input type="hidden" id="productId">
+
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label for="categoria">Categoría:</label>
+        <select id="categoria" required>
+          <option value="">Seleccionar categoría</option>
+          <option value="Laptops">Laptops</option>
+          <option value="Celulares">Celulares</option>
+          <option value="Tablets">Tablets</option>
+          <option value="Accesorios">Accesorios</option>
+          <option value="Audio">Audio</option>
+          <option value="Cámaras">Cámaras</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" step="0.01" required>
+      </div>
+
+      <div class="form-group">
+        <label for="stock">Stock:</label>
+        <input type="number" id="stock" required>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion"></textarea>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" id="submitBtn">Agregar Producto</button>
+        <button type="button" id="cancelBtn">Cancelar</button>
+      </div>
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <table id="productsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Descripción</th>
+          <th>Fecha Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="productsBody">
+        <!-- Los productos se cargarán aquí -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
